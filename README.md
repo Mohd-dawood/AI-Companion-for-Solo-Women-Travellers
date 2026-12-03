@@ -21,4 +21,4 @@
 To run the **AI Companion for Solo Women Travellers** web app locally:
 1. Clone the repository to your local machine:
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+   git clone [https://github.com/](https://github.com/)Mohd-dawood/AI Companion for Solo Women Travellers.git
