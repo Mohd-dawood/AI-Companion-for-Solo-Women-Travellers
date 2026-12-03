@@ -1,1 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Companion for Solo Women Travellers — Travel Companion & Guardian Circle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-white text-slate-800 antialiased min-h-screen flex flex-col">
 
+  <!-- Top Navigation & Portal Switcher -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-pink-100">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-pink-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          AI
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            AI Companion for Solo Women Travellers
+          </h1>
+          <p class="text-xs text-pink-600 font-medium">Proactive Journey Safety &amp; Guardian Circle</p>
+        </div>
+      </div>
+
+      <!-- Dual Portal Switcher -->
+      <nav class="flex items-center bg-pink-50 p-1 rounded-xl border border-pink-100" aria-label="Portal Switcher">
+        <button id="tab-companion" onclick="switchPortal('companion')"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition bg-pink-600 text-white shadow-sm">
+          Travel Companion
+        </button>
+        <button id="tab-guardian" onclick="switchPortal('guardian')"
+          class="px-4 py-2 rounded-lg text-sm font-semibold transition text-pink-700 hover:bg-pink-100/70 flex items-center gap-2">
+          <span>Guardian Circle</span>
+          <span id="guardian-badge" class="px-2 py-0.5 text-xs rounded-full bg-pink-200 text-pink-900 font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Live Alert Banner (Scheduled Departure / SOS / Family Call) -->
+  <div id="global-alert-banner" class="hidden bg-pink-600 text-white px-4 py-3 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-sm font-medium">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-white animate-ping"></span>
+        <span id="global-alert-text">Live Journey Alert</span>
+      </div>
+      <button onclick="dismissAlertBanner()" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded-md font-semibold">
+        Dismiss
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- ========================================================= -->
+    <!-- PORTAL 1: TRAVEL COMPANION                                -->
+    <!-- ========================================================= -->
+    <section id="portal-companion" class="space-y-8">
+
+      <!-- Quick Emergency & Family Call Action Bar -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-pink-50/70 border border-pink-200 rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Emergency Broadcast</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5">One-Tap SOS Alert</h2>
+            <p class="text-xs text-slate-600 mt-1">Broadcasts live GPS &amp; alerts all family members immediately.</p>
+          </div>
+          <button onclick="triggerSOS()"
+            class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition shrink-0">
+            SOS NOW
+          </button>
+        </div>
+
+        <div class="bg-white border border-pink-200 rounded-2xl p-5 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Direct Speed-Dial</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5">Family Call</h2>
+            <p class="text-xs text-slate-600 mt-1">Add family members &amp; place instant one-tap voice calls anytime.</p>
+          </div>
+          <button onclick="openFamilyCallModal()"
+            class="px-4 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-semibold text-sm shadow-sm transition shrink-0">
+            Family Call
+          </button>
+        </div>
+
+        <div class="bg-white border border-pink-200 rounded-2xl p-5 flex items-center justify-between shadow-sm">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-600">National Helpline</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5">Emergency 112</h2>
+            <p class="text-xs text-slate-600 mt-1">Direct police, ambulance, and women's safety response line.</p>
+          </div>
+          <a href="tel:112"
+            class="px-4 py-3 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 font-bold text-sm transition shrink-0">
+            Call 112
+          </a>
+        </div>
+      </div>
+
+      <!-- 6-Step Proactive Journey Workflow -->
+      <div class="bg-white border border-pink-100 rounded-2xl shadow-sm p-6 space-y-6">
+        <div class="border-b border-pink-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">6-Step Proactive Journey Setup</h2>
+            <p class="text-sm text-slate-500">Log your route, schedule automatic departure tracking, and sync with Guardian Circle.</p>
+          </div>
+          <button onclick="clearAllStoredData()" class="text-xs text-slate-400 hover:text-rose-600 underline">
+            Reset Saved Data
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Step 1: Traveller Profile & Family Members -->
+          <div class="bg-pink-50/40 border border-pink-100 rounded-xl p-5 space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-pink-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h3 class="font-bold text-slate-900">Traveller Profile &amp; Family Contacts</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Traveller Name</label>
+                <input id="traveller-name" type="text" placeholder="enter yout Name"
+                  class="w-full px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Traveller Phone</label>
+                <input id="traveller-phone" type="tel" placeholder="enter your phone No"
+                  class="w-full px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              </div>
+            </div>
+            <button onclick="saveTravellerProfile()"
+              class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-semibold rounded-lg transition">
+              Save Profile
+            </button>
+
+            <!-- Add Family Member Form -->
+            <div class="pt-3 border-t border-pink-100 space-y-3">
+              <p class="text-xs font-bold text-pink-700 uppercase tracking-wide">Add Family Member (Syncs to Family Call &amp; Guardian Circle)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input id="family-name" type="text" placeholder="Name (e.g., Mom)"
+                  class="px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+                <input id="family-relation" type="text" placeholder="Relation (e.g., Mother)"
+                  class="px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+                <input id="family-phone" type="tel" placeholder="Phone (+91...)"
+                  class="px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              </div>
+              <button onclick="addFamilyMember()"
+                class="w-full sm:w-auto px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition">
+                + Add Family Member
+              </button>
+              <div id="family-contacts-list" class="space-y-2 pt-1"></div>
+            </div>
+          </div>
+
+          <!-- Steps 2, 3, 4: Route, Scheduled Departure & Guardian Share -->
+          <div class="bg-pink-50/40 border border-pink-100 rounded-xl p-5 space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-pink-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h3 class="font-bold text-slate-900">Transit Route &amp; Scheduled Auto-Start</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Origin City / Stop</label>
+                <input id="route-origin" type="text" placeholder="e.g., Kalaburagi"
+                  class="w-full px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Destination City / Stop</label>
+                <input id="route-destination" type="text" placeholder="e.g., Bangalore"
+                  class="w-full px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Transit Mode</label>
+                <select id="route-mode"
+                  class="w-full px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500">
+                  <option value="Bus">Intercity Bus</option>
+                  <option value="Train">Express Train</option>
+                  <option value="Cab">Verified Cab / Taxi</option>
+                  <option value="Flight">Domestic Flight</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Ticket PNR / Vehicle No.</label>
+                <input id="route-ticket" type="text" placeholder="e.g., KA-32-F-1942 or PNR 482910"
+                  class="w-full px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              </div>
+            </div>
+
+            <!-- Step 3: Departure Time -->
+            <div class="pt-2 border-t border-pink-100 space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-pink-600 text-white text-[11px] font-bold flex items-center justify-center">3</span>
+                <label class="text-xs font-bold text-slate-800">Scheduled Departure Time (Auto-Starts Live Tracking)</label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="route-departure" type="datetime-local"
+                  class="flex-1 min-w-[200px] px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+                <button type="button" onclick="setDemoDeparture()"
+                  class="px-3 py-2 bg-pink-100 hover:bg-pink-200 text-pink-800 text-xs font-semibold rounded-lg transition">
+                  +15s Demo Trigger
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Action Buttons -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="scheduleJourney()"
+                class="px-5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold rounded-xl shadow-sm transition">
+                Schedule &amp; Share with Guardian Circle
+              </button>
+              <button onclick="copyShareSummary()"
+                class="px-4 py-2.5 bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-xs font-semibold rounded-xl transition">
+                Copy Dispatch Card
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Steps 5 & 6: Active Journeys & Safe Arrival Shutoff -->
+        <div class="pt-4 border-t border-pink-100 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-pink-600 text-white text-xs font-bold flex items-center justify-center">5</span>
+            <h3 class="font-bold text-slate-900">Your Scheduled &amp; Live Journeys (Step 6: Safe Arrival GPS Shutoff)</h3>
+          </div>
+          <div id="companion-journeys-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- 8 Integrated Safety Modules Grid -->
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">8 Integrated Solo Travel Safety Modules</h2>
+          <p class="text-sm text-slate-500">Interactive tools available throughout your trip.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Module 1: SOS -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">Module 01</span>
+              <h3 class="font-bold text-slate-900 mt-3">SOS Emergency Alert</h3>
+              <p class="text-xs text-slate-600 mt-1">Instant high-priority distress signal with live GPS coordinates to Guardian Circle.</p>
+            </div>
+            <button onclick="triggerSOS()" class="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg">
+              Trigger SOS Broadcast
+            </button>
+          </div>
+
+          <!-- Module 2: Live GPS -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Module 02</span>
+              <h3 class="font-bold text-slate-900 mt-3">Live GPS Telemetry</h3>
+              <p id="gps-preview-text" class="text-xs text-slate-600 mt-1">Start or schedule a journey to stream live route coordinates.</p>
+            </div>
+            <button onclick="switchPortal('guardian')" class="w-full py-2 bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold rounded-lg">
+              Open Live Tracker
+            </button>
+          </div>
+
+          <!-- Module 3: Route Safety Score -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Module 03</span>
+              <h3 class="font-bold text-slate-900 mt-3">Route &amp; Area Safety Score</h3>
+              <p id="safety-score-output" class="text-xs text-slate-600 mt-1">Evaluate lighting, transit density, and emergency proximity for your route.</p>
+            </div>
+            <button onclick="evaluateSafetyScore()" class="w-full py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg">
+              Check Route Safety Score
+            </button>
+          </div>
+
+          <!-- Module 4: AI Safety Assistant -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Module 04</span>
+              <h3 class="font-bold text-slate-900 mt-3">AI Travel Safety Assistant</h3>
+              <div id="ai-chat-box" class="mt-2 p-2.5 bg-pink-50/60 rounded-lg text-xs text-slate-700 max-h-24 overflow-y-auto">
+                Ask me about night transit precautions, cab verification, or safe stopovers.
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="ai-chat-input" type="text" placeholder="Ask safety advice..."
+                class="flex-1 px-2.5 py-1.5 text-xs border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+              <button onclick="askSafetyAI()" class="px-3 py-1.5 bg-pink-600 text-white text-xs font-bold rounded-lg">
+                Ask
+              </button>
+            </div>
+          </div>
+
+          <!-- Module 5: Smart Check-In Timer -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Module 05</span>
+              <h3 class="font-bold text-slate-900 mt-3">Smart Check-In Timer</h3>
+              <p id="checkin-status" class="text-xs text-slate-600 mt-1">Set a safety check-in countdown. Auto-alerts family if missed.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="startCheckInTimer(10)" class="flex-1 py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg">
+                10m Check-In
+              </button>
+              <button onclick="confirmCheckInSafe()" class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">
+                I'm Safe
+              </button>
+            </div>
+          </div>
+
+          <!-- Module 6: Family Call -->
+          <div class="bg-white border border-pink-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-700 bg-pink-100 px-2.5 py-1 rounded-full">Module 06</span>
+              <h3 class="font-bold text-slate-900 mt-3">Family Call Speed-Dial</h3>
+              <p class="text-xs text-slate-600 mt-1">Add family members when needed and place direct voice calls with one tap.</p>
+            </div>
+            <button onclick="openFamilyCallModal()" class="w-full py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg">
+              Open Family Call Directory
+            </button>
+          </div>
+
+          <!-- Module 7: Nearby Emergency Services -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Module 07</span>
+              <h3 class="font-bold text-slate-900 mt-3">Nearby Emergency Help</h3>
+              <p class="text-xs text-slate-600 mt-1">Locate nearest police stations, 24/7 hospitals, and safe transit hubs on Google Maps.</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="https://www.google.com/maps/search/police+station+near+me" target="_blank" rel="noopener"
+                class="flex-1 text-center py-2 bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold rounded-lg">
+                Police
+              </a>
+              <a href="https://www.google.com/maps/search/hospital+near+me" target="_blank" rel="noopener"
+                class="flex-1 text-center py-2 bg-pink-50 hover:bg-pink-100 text-pink-700 text-xs font-bold rounded-lg">
+                Hospital
+              </a>
+            </div>
+          </div>
+
+          <!-- Module 8: Guardian Circle Sync -->
+          <div class="bg-white border border-pink-100 rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-full">Module 08</span>
+              <h3 class="font-bold text-slate-900 mt-3">Guardian Circle Sync</h3>
+              <p class="text-xs text-slate-600 mt-1">Real-time multi-trip telemetry and arrival confirmations synced for family members.</p>
+            </div>
+            <button onclick="switchPortal('guardian')" class="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-lg">
+              Switch to Guardian Portal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PORTAL 2: GUARDIAN CIRCLE                                 -->
+    <!-- ========================================================= -->
+    <section id="portal-guardian" class="hidden space-y-6">
+      <div class="bg-pink-50/70 border border-pink-200 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Family Monitoring Portal</span>
+          <h2 class="text-2xl font-bold text-slate-900 mt-0.5">Guardian Circle Live Dashboard</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Monitor scheduled departures, live GPS coordinates, route progress, and safe arrival shutoffs across all logged journeys.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openFamilyCallModal()"
+            class="px-4 py-2.5 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-xl shadow-sm">
+            Family Call Directory
+          </button>
+          <button onclick="switchPortal('companion')"
+            class="px-4 py-2.5 bg-white hover:bg-pink-50 text-pink-700 border border-pink-200 text-xs font-bold rounded-xl">
+            + Log New Journey
+          </button>
+        </div>
+      </div>
+
+      <!-- Guardian Circle Journey Feed -->
+      <div id="guardian-journeys-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: FAMILY CALL (ADD MEMBER & CALL ANYTIME)            -->
+  <!-- ========================================================= -->
+  <div id="family-call-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-pink-200 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Family Call</h3>
+          <p class="text-xs text-slate-500">Add a family member anytime and tap Call to connect immediately.</p>
+        </div>
+        <button onclick="closeFamilyCallModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">
+          &times;
+        </button>
+      </div>
+
+      <!-- Quick Add Family Member inside Family Call Modal -->
+      <div class="bg-pink-50/70 border border-pink-100 rounded-xl p-4 space-y-3">
+        <p class="text-xs font-bold text-pink-700 uppercase">Add New Family Member</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="modal-family-name" type="text" placeholder="Member Name"
+            class="px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+          <input id="modal-family-relation" type="text" placeholder="Relation (e.g., Dad)"
+            class="px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+          <input id="modal-family-phone" type="tel" placeholder="Phone Number"
+            class="px-3 py-2 text-sm bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+        </div>
+        <button onclick="addFamilyMemberFromModal()"
+          class="w-full py-2 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold rounded-lg transition">
+          + Save Member to Family Call
+        </button>
+      </div>
+
+      <!-- Saved Family Members List with Direct Call Buttons -->
+      <div class="space-y-2 max-h-64 overflow-y-auto" id="modal-family-list"></div>
+
+      <!-- Active In-App Call Simulation Banner -->
+      <div id="active-call-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-emerald-700 uppercase">Calling Family Member...</p>
+          <p id="active-call-target" class="text-sm font-bold text-slate-900 mt-0.5"></p>
+        </div>
+        <button onclick="endSimulatedCall()" class="px-3 py-1.5 bg-rose-600 text-white text-xs font-bold rounded-lg">
+          End Call
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-pink-100 py-4 px-4 text-center text-xs text-slate-500">
+    AI Companion for Solo Women Travellers &bull; Proactive Safety &amp; Guardian Circle Portal
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
