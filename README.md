@@ -1,24 +1,37 @@
 # AI Companion for Solo Women Travellers
 
-**AI Companion for Solo Women Travellers** is a responsive web application designed to provide proactive travel safety for women travelling alone. It combines a 6-step journey workflow, automated departure countdown triggers, live GPS route telemetry, and eight integrated safety tools with a real-time **Guardian Circle** family monitoring portal.
+A responsive front-end demonstration built with HTML5, Tailwind CSS (CDN), custom CSS, and Vanilla JavaScript (ES6+).
 
-## Features
-- **Dual-Portal Architecture:** Seamlessly switch between the **Travel Companion** interface and the **Guardian Circle** family monitoring dashboard.
-- **6-Step Proactive Journey Workflow:** Log traveller profile details, origin-to-destination routes (e.g., *Kalaburagi → Bangalore*), transit/PNR info, and departure times.
-- **Scheduled Departure Auto-Start Engine:** Automatically activates journey tracking at the scheduled departure time and triggers instant pop-up alerts for trusted contacts.
-- **Live GPS Telemetry & Arrival Shutoff:** Simulates and tracks real-time route progress with Google Maps links, automatically terminating location sharing once safe arrival is confirmed.
-- **8 Integrated Safety Modules:** Includes One-Tap SOS Emergency Broadcast, Live GPS Sharing, Route & Area Safety Score, AI Travel Safety Assistant, Smart Check-In Timer, Realistic Fake Call Simulator, Nearby Emergency Services Locator, and Guardian Circle Sync.
-- **Persistent Browser Storage:** Uses `localStorage` so logged journeys, trusted contacts, and active trip states persist across page refreshes.
-- **Responsive White & Blush-Pink UI:** Full-width, distraction-free interface optimized for both mobile and desktop screens.
+## Files
+- `index.html` — application screens and semantic markup
+- `style.css` — navy/white visual system and responsive styling
+- `app.js` — login flow, Family Circle, journey setup, GPS, check-ins, SOS, chat, guardian portal, and localStorage sync
 
-## Technologies Used
-- **HTML5:** Semantic markup structuring the dual-portal workspace and multi-step journey cards.
-- **Tailwind CSS / CSS3:** Utility-first styling and responsive layouts in a clean white (`#FFFFFF`) and blush-pink (`#FFF1F2` / `#DB2777`) theme.
-- **Vanilla JavaScript (ES6+):** Real-time countdown timers, GPS coordinate interpolation, Web Audio API ringtone synthesis, and state management.
-- **LocalStorage API:** Client-side persistence for traveller profiles, trusted contacts, and multi-trip records.
+## Run locally
+1. Extract the project folder.
+2. Open the folder in VS Code.
+3. Start `index.html` with the Live Server extension, or serve the folder using any local web server.
+4. Tailwind is loaded from its CDN, so an internet connection is required for Tailwind utilities and Google Fonts.
 
-## Usage
-To run the **AI Companion for Solo Women Travellers** web app locally:
-1. Clone the repository to your local machine:
-   ```bash
-   git clone [https://github.com/](https://github.com/)Mohd-dawood/AI Companion for Solo Women Travellers.git
+## Demo flow
+1. Choose **Traveller Login** and enter your own test details.
+2. Add at least one family member with a mobile number you control.
+3. Continue to the Traveller Companion and create a journey.
+4. Use **Simulate Movement (Lab Demo)** if you do not want to grant browser location permission.
+5. Start the **Demo 9s** check-in to test the missed-check-in SOS flow.
+6. Open a second browser tab and use Guardian Login with the registered family mobile and the generated `TRV-XXXX` code. Use **Auto-Fill Demo** in the same browser profile for convenience.
+
+## Important limitations and safety
+- This is a student/demo prototype, not a production safety service.
+- Traveller and guardian data is stored in browser `localStorage` in plain text. Do not enter real sensitive information.
+- The Family Tracking Code is a demo session identifier, not secure authentication. A production version needs a backend, hashed credentials, verified phone OTP, access control, encrypted transport/storage, and audit protections.
+- `navigator.geolocation` requires user permission and generally HTTPS or `localhost`. Location updates are available only while the page is open and the browser grants access.
+- Simulated movement is fictional and clearly labelled. It does not represent the user's real location.
+- Browser tabs on the same browser profile sync through `localStorage` storage events. Different devices/browsers do not sync without a backend or realtime service.
+- The Battery Status API is not supported in every browser.
+- SOS creates an in-app alert and audit entry only. It does not send SMS, call guardians automatically, or contact police/ambulance. In a real emergency, contact local emergency services directly.
+- The safety score and route progress are illustrative UI indicators, not validated risk assessments or live transit tracking.
+- The AI companion uses simple local rule-based responses; it is not a connected AI model.
+
+## Suggested production upgrades
+Add a secure backend and database, verified OTP login, real-time location transport (WebSockets/Firebase), push notifications, emergency contact escalation with explicit consent, server-side audit logs, and tested privacy/security controls.
