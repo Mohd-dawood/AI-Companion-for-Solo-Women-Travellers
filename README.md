@@ -1,37 +1,82 @@
-# AI Companion for Solo Women Travellers
+# 🌍 AI Companion for Solo Women Travellers
 
-A responsive front-end demonstration built with HTML5, Tailwind CSS (CDN), custom CSS, and Vanilla JavaScript (ES6+).
+**A smart travel safety companion designed to help solo women travellers plan their journeys, stay connected with trusted contacts, and access safety features.**
 
-## Files
-- `index.html` — application screens and semantic markup
-- `style.css` — navy/white visual system and responsive styling
-- `app.js` — login flow, Family Circle, journey setup, GPS, check-ins, SOS, chat, guardian portal, and localStorage sync
+## 📌 About the Project
 
-## Run locally
-1. Extract the project folder.
-2. Open the folder in VS Code.
-3. Start `index.html` with the Live Server extension, or serve the folder using any local web server.
-4. Tailwind is loaded from its CDN, so an internet connection is required for Tailwind utilities and Google Fonts.
+AI Companion for Solo Women Travellers is a web-based project focused on improving the travel experience and safety of women travelling alone.
 
-## Demo flow
-1. Choose **Traveller Login** and enter your own test details.
-2. Add at least one family member with a mobile number you control.
-3. Continue to the Traveller Companion and create a journey.
-4. Use **Simulate Movement (Lab Demo)** if you do not want to grant browser location permission.
-5. Start the **Demo 9s** check-in to test the missed-check-in SOS flow.
-6. Open a second browser tab and use Guardian Login with the registered family mobile and the generated `TRV-XXXX` code. Use **Auto-Fill Demo** in the same browser profile for convenience.
+The application provides a simple dashboard where travellers can manage trip details, connect with trusted family members, view location information, and access emergency support features.
 
-## Important limitations and safety
-- This is a student/demo prototype, not a production safety service.
-- Traveller and guardian data is stored in browser `localStorage` in plain text. Do not enter real sensitive information.
-- The Family Tracking Code is a demo session identifier, not secure authentication. A production version needs a backend, hashed credentials, verified phone OTP, access control, encrypted transport/storage, and audit protections.
-- `navigator.geolocation` requires user permission and generally HTTPS or `localhost`. Location updates are available only while the page is open and the browser grants access.
-- Simulated movement is fictional and clearly labelled. It does not represent the user's real location.
-- Browser tabs on the same browser profile sync through `localStorage` storage events. Different devices/browsers do not sync without a backend or realtime service.
-- The Battery Status API is not supported in every browser.
-- SOS creates an in-app alert and audit entry only. It does not send SMS, call guardians automatically, or contact police/ambulance. In a real emergency, contact local emergency services directly.
-- The safety score and route progress are illustrative UI indicators, not validated risk assessments or live transit tracking.
-- The AI companion uses simple local rule-based responses; it is not a connected AI model.
+## ✨ Features
 
-## Suggested production upgrades
-Add a secure backend and database, verified OTP login, real-time location transport (WebSockets/Firebase), push notifications, emergency contact escalation with explicit consent, server-side audit logs, and tested privacy/security controls.
+- **Trip Planner:** Create trips by entering destination, travel mode, departure time, and other journey details.
+- **Family Circle:** Add trusted contacts and use a unique trip-sharing code.
+- **Live Location:** Access browser-based location services with user permission.
+- **SOS Alert:** Quick access to emergency assistance actions.
+- **Check-in Reminder:** Set reminders to confirm journey safety.
+- **Safety Dashboard:** View journey information and safety indicators.
+- **Safety Assistant:** Interactive safety guidance through a chat interface.
+- **Nearby Support:** Explore nearby support information.
+- **Responsive Design:** User-friendly interface for different screen sizes.
+- **Dark Theme:** Modern dark-themed user interface.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Functionality and interactions |
+| Browser Geolocation API | Accessing device location |
+| Local Storage | Saving prototype data |
+| Battery Status API | Battery information where supported |
+
+## 📂 Project Structure
+
+```text
+AI-Companion-Solo-Women-Travellers/
+│
+├── index.html
+├── style.css
+├── app.js
+├── README.md
+│
+└── assets/
+    └── images/
+```
+
+## 🚀 How to Run the Project
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
+
+2. Open the project folder in VS Code.
+
+3. Install the **Live Server** extension if you don't already have it.
+
+4. Right-click on `index.html`.
+
+5. Select **Open with Live Server**.
+
+6. Allow location permission when requested by the browser.
+
+## 🔐 Privacy and Safety
+
+- Location access requires browser permission.
+- Users can choose trusted contacts for trip sharing.
+- Prototype data is stored locally in the browser.
+- The current version does not provide real emergency-service dispatch or secure cross-device tracking.
+
+## 🔮 Future Enhancements
+
+- AI-powered travel safety recommendations.
+- Real-time location sharing with family members.
+- Secure user authentication.
+- Cloud database integration.
+- Emergency alert notifications.
+- Women-friendly route and accommodation recommendations.
+- Integration with
